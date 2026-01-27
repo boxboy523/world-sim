@@ -1,4 +1,4 @@
-use crate::health::{Body, BodyState};
+use crate::{health::{Body, BodyState}, types::Amt};
 
 #[derive (Debug, Clone, PartialEq, Eq)]
 pub enum AgentState {
@@ -20,7 +20,7 @@ pub struct Agent {
 }
 
 impl Agent {
-    pub fn tick(&mut self, delta_time: f32) {
+    pub fn tick(&mut self, delta_time: Amt) {
         if self.body.body_state == BodyState::Dead { self.state = AgentState::Dead; }
         if self.state == AgentState::Dead { return; }
         self.body.tick(delta_time);
